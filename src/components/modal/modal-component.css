@@ -1,0 +1,11 @@
+dialog {
+    border: 0;
+    border-radius: 10px;
+    background-color: #eeebe5;
+}
+
+    dialog:open::backdrop {
+        background-color: rgb(75 50 18 / 85%);
+        backdrop-filter: blur(4px);
+    }
+

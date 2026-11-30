@@ -16,7 +16,7 @@ export namespace Components {
         "methods": BrewMethod[];
     }
     interface ModalComponent {
-        "close": () => Promise<void>;
+        "handleCloseModal": () => Promise<void>;
         /**
           * @default false
          */

@@ -15,19 +15,16 @@ export class ModalComponent {
   }
 
   @Method()
-  async close() {
+  async handleCloseModal() {
+    console.log('Sluit die meuk! ', this.open)
     this.open = false;
     this.dialogEl?.close();
   }
 
-  private handleClose = () => {
-    this.open = false;
-  };
 
   private dialogEl?: HTMLDialogElement;
 
   componentDidLoad() {
-    // this.dialogEl is already populated by the ref in render()
     if (this.dialogEl && this.open) {
       this.dialogEl.showModal();
     }
@@ -35,8 +32,8 @@ export class ModalComponent {
 
   render() {
     return (
-      <dialog ref={(el) => (this.dialogEl = el as HTMLDialogElement)}>
-        <button class="button button--round" type="button" aria-label="Close" onClick={this.handleClose}>×</button>
+      <dialog ref={(el) => (this.dialogEl = el as HTMLDialogElement)} onClose={() => { this.open = false; }}>
+        <button class="button button--round" type="button" aria-label="Sluit modal" onClick={() => this.handleCloseModal()}>×</button>
         <slot></slot>
       </dialog>
     );
