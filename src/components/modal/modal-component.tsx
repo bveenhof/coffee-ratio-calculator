@@ -7,6 +7,7 @@ import { Component, Prop, Method, h } from '@stencil/core';
 })
 export class ModalComponent {
   @Prop({ mutable: true }) open: boolean = false;
+  @Prop() modalTitle?: string;
 
   @Method()
   async showModal() {
@@ -16,11 +17,9 @@ export class ModalComponent {
 
   @Method()
   async handleCloseModal() {
-    console.log('Sluit die meuk! ', this.open)
     this.open = false;
     this.dialogEl?.close();
   }
-
 
   private dialogEl?: HTMLDialogElement;
 
@@ -33,7 +32,10 @@ export class ModalComponent {
   render() {
     return (
       <dialog ref={(el) => (this.dialogEl = el as HTMLDialogElement)} onClose={() => { this.open = false; }}>
-        <button class="button button--round" type="button" aria-label="Sluit modal" onClick={() => this.handleCloseModal()}>×</button>
+        <header>
+          {this.modalTitle && <h2>{this.modalTitle}</h2>}
+          <button class="button button--round" type="button" aria-label="Sluit modal" onClick={() => this.handleCloseModal()}>×</button>
+        </header>
         <slot></slot>
       </dialog>
     );

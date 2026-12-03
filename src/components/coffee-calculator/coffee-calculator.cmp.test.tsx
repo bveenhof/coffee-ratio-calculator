@@ -17,7 +17,19 @@ describe('coffee-calculator', () => {
     expect(modal).not.toBeNull();
     await modal!.componentOnReady();
     expect(modal!.shadowRoot?.querySelector('dialog slot')).not.toBeNull();
-    expect(modal!.querySelector('p')?.textContent).toContain('Dit is een modale inhoud.');
+    expect(modal!.querySelector('brew-suggestions')).not.toBeNull();
+  });
+
+  it.each([
+    ['Te zwak', 'weak'],
+    ['Acidisch', 'acidic'],
+    ['Bitter', 'bitter'],
+  ])('passes the "%s" feedback to the suggestions', async (label, feedback) => {
+    const { root } = await render(<coffee-calculator />);
+    const suggestions = root.shadowRoot!.querySelector('brew-suggestions')!;
+
+    await userEvent.click(root.shadowRoot!.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!);
+    await expect.poll(() => suggestions.cupFeedback).toBe(feedback);
   });
 
   it('closes the feedback modal using its button or Escape', async () => {

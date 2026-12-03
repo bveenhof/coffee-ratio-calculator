@@ -5,9 +5,12 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { BrewMethod } from "./components/coffee-calculator/types";
-export { BrewMethod } from "./components/coffee-calculator/types";
+import { BrewMethod, CupFeedback } from "./components/coffee-calculator/types";
+export { BrewMethod, CupFeedback } from "./components/coffee-calculator/types";
 export namespace Components {
+    interface BrewSuggestions {
+        "cupFeedback"?: CupFeedback;
+    }
     interface CoffeeCalculator {
         /**
           * Brew methods to display.
@@ -17,6 +20,7 @@ export namespace Components {
     }
     interface ModalComponent {
         "handleCloseModal": () => Promise<void>;
+        "modalTitle"?: string;
         /**
           * @default false
          */
@@ -25,6 +29,12 @@ export namespace Components {
     }
 }
 declare global {
+    interface HTMLBrewSuggestionsElement extends Components.BrewSuggestions, HTMLStencilElement {
+    }
+    var HTMLBrewSuggestionsElement: {
+        prototype: HTMLBrewSuggestionsElement;
+        new (): HTMLBrewSuggestionsElement;
+    };
     interface HTMLCoffeeCalculatorElement extends Components.CoffeeCalculator, HTMLStencilElement {
     }
     var HTMLCoffeeCalculatorElement: {
@@ -38,11 +48,15 @@ declare global {
         new (): HTMLModalComponentElement;
     };
     interface HTMLElementTagNameMap {
+        "brew-suggestions": HTMLBrewSuggestionsElement;
         "coffee-calculator": HTMLCoffeeCalculatorElement;
         "modal-component": HTMLModalComponentElement;
     }
 }
 declare namespace LocalJSX {
+    interface BrewSuggestions {
+        "cupFeedback"?: CupFeedback;
+    }
     interface CoffeeCalculator {
         /**
           * Brew methods to display.
@@ -51,17 +65,23 @@ declare namespace LocalJSX {
         "methods"?: BrewMethod[];
     }
     interface ModalComponent {
+        "modalTitle"?: string;
         /**
           * @default false
          */
         "open"?: boolean;
     }
 
+    interface BrewSuggestionsAttributes {
+        "cupFeedback": CupFeedback;
+    }
     interface ModalComponentAttributes {
         "open": boolean;
+        "modalTitle": string;
     }
 
     interface IntrinsicElements {
+        "brew-suggestions": Omit<BrewSuggestions, keyof BrewSuggestionsAttributes> & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes]?: BrewSuggestions[K] } & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes as `attr:${K}`]?: BrewSuggestionsAttributes[K] } & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes as `prop:${K}`]?: BrewSuggestions[K] };
         "coffee-calculator": CoffeeCalculator;
         "modal-component": Omit<ModalComponent, keyof ModalComponentAttributes> & { [K in keyof ModalComponent & keyof ModalComponentAttributes]?: ModalComponent[K] } & { [K in keyof ModalComponent & keyof ModalComponentAttributes as `attr:${K}`]?: ModalComponentAttributes[K] } & { [K in keyof ModalComponent & keyof ModalComponentAttributes as `prop:${K}`]?: ModalComponent[K] };
     }
@@ -70,6 +90,7 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "brew-suggestions": LocalJSX.IntrinsicElements["brew-suggestions"] & JSXBase.HTMLAttributes<HTMLBrewSuggestionsElement>;
             "coffee-calculator": LocalJSX.IntrinsicElements["coffee-calculator"] & JSXBase.HTMLAttributes<HTMLCoffeeCalculatorElement>;
             "modal-component": LocalJSX.IntrinsicElements["modal-component"] & JSXBase.HTMLAttributes<HTMLModalComponentElement>;
         }

@@ -1,5 +1,5 @@
 import { Component, Prop, State, Watch, h } from '@stencil/core';
-import { BrewMethod, CoffeeStrength } from './types';
+import { BrewMethod, CoffeeStrength, CupFeedback } from './types';
 import { methods as mockMethods } from './mock-data';
 
 const coffeeStrengths: { id: CoffeeStrength; label: string }[] = [
@@ -28,7 +28,7 @@ export class CoffeeCalculator {
   @State() selectedMethodId = '';
   @State() cups = 1;
   @State() selectedStrength: CoffeeStrength = 'normal';
-  @State() cupFeedback: string = '';
+  @State() cupFeedback?: CupFeedback = undefined;
 
   @Watch('methods')
   handleMethodsChange() {
@@ -44,7 +44,7 @@ export class CoffeeCalculator {
     this.cups = Math.min(10, Math.max(1, this.cups + cupModifier));
   };
 
-  private showImprovementsModel = async (feedback: string) => {
+  private showImprovementsModel = async (feedback: CupFeedback) => {
     this.cupFeedback = feedback;
 
     await this.modalEl?.showModal();
@@ -156,8 +156,8 @@ export class CoffeeCalculator {
             </div>
           </div>
 
-          <modal-component ref={el => (this.modalEl = el)}>
-            <p>Dit is een modale inhoud. De koffie was: {this.cupFeedback}</p>
+          <modal-component ref={el => (this.modalEl = el)} title="Suggesties voor verbetering">
+            <brew-suggestions cupFeedback={this.cupFeedback} />
           </modal-component>
         </section>
 

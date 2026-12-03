@@ -11,3 +11,5 @@ export interface BrewMethod {
 }
 
 export type CoffeeStrength = 'mild' | 'normal' | 'strong';
+
+export type CupFeedback = 'weak' | 'acidic' | 'bitter';

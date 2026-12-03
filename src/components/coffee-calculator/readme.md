@@ -17,11 +17,13 @@
 ### Depends on
 
 - [modal-component](../modal)
+- [brew-suggestions](../modals/brew-suggestions)
 
 ### Graph
 ```mermaid
 graph TD;
   coffee-calculator --> modal-component
+  coffee-calculator --> brew-suggestions
   style coffee-calculator fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
