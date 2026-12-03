@@ -1,5 +1,5 @@
 import { Component, Prop, State, Watch, h } from '@stencil/core';
-import { BrewMethod, CoffeeStrength } from './types';
+import { BrewMethod, CoffeeStrength, CupFeedback } from './types';
 import { methods as mockMethods } from './mock-data';
 
 const coffeeStrengths: { id: CoffeeStrength; label: string }[] = [
@@ -28,6 +28,7 @@ export class CoffeeCalculator {
   @State() selectedMethodId = '';
   @State() cups = 1;
   @State() selectedStrength: CoffeeStrength = 'normal';
+  @State() cupFeedback?: CupFeedback = undefined;
 
   @Watch('methods')
   handleMethodsChange() {
@@ -37,8 +38,16 @@ export class CoffeeCalculator {
     }
   }
 
+  private modalEl?: HTMLModalComponentElement;
+
   private changeCups = (cupModifier: number) => {
     this.cups = Math.min(10, Math.max(1, this.cups + cupModifier));
+  };
+
+  private showImprovementsModel = async (feedback: CupFeedback) => {
+    this.cupFeedback = feedback;
+
+    await this.modalEl?.showModal();
   };
 
   render() {
@@ -109,7 +118,7 @@ export class CoffeeCalculator {
             <div role="group" aria-labelledby="cups-label" class="coffee-calculator__cup-amount-controls">
               <button
                 type="button"
-                class="button"
+                class="button button--round"
                 id="cups-decrease"
                 aria-label="Minder kopjes"
                 disabled={this.cups <= 1}
@@ -120,7 +129,7 @@ export class CoffeeCalculator {
               <span id="coffee-calculator__cups-value">{this.cups} {cupLabel}</span>
               <button
                 type="button"
-                class="button"
+                class="button button--round"
                 id="cups-increase"
                 aria-label="Meer kopjes"
                 disabled={this.cups >= 10}
@@ -133,10 +142,23 @@ export class CoffeeCalculator {
 
           <fieldset class="coffee-calculator__radio-list">
             <legend>Kies je sterkte</legend>
-              <div class="coffee-calculator__radio-list-items">
-                {renderedCoffeeStrengthOptions}
-              </div>
+            <div class="coffee-calculator__radio-list-items">
+              {renderedCoffeeStrengthOptions}
+            </div>
           </fieldset>
+
+          <div class="coffee-calculator__review">
+            <h3 id="coffee-review">Hoe was de koffie?</h3 >
+            <div role="group" aria-labelledby="coffee-review" class="coffee-calculator__review-controls">
+              <button onClick={() => this.showImprovementsModel('weak')} class="button" type="button" aria-label="Te zwak">Te zwak</button>
+              <button onClick={() => this.showImprovementsModel('acidic')} class="button" type="button" aria-label="Acidisch">Acidisch </button>
+              <button onClick={() => this.showImprovementsModel('bitter')} class="button" type="button" aria-label="Bitter">Bitter</button>
+            </div>
+          </div>
+
+          <modal-component ref={el => (this.modalEl = el)} title="Suggesties voor verbetering">
+            <brew-suggestions cupFeedback={this.cupFeedback} />
+          </modal-component>
         </section>
 
         <section class="coffee-calculator__results" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">

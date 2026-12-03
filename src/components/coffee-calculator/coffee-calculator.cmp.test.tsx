@@ -10,6 +10,49 @@ describe('coffee-calculator', () => {
     expect(root.shadowRoot?.querySelector('h2')?.textContent).toContain('Koffie-waterverhouding');
   });
 
+  it('renders the modal custom element and its content', async () => {
+    const { root } = await render(<coffee-calculator />);
+    const modal = root.shadowRoot?.querySelector('modal-component');
+
+    expect(modal).not.toBeNull();
+    await modal!.componentOnReady();
+    expect(modal!.shadowRoot?.querySelector('dialog slot')).not.toBeNull();
+    expect(modal!.querySelector('brew-suggestions')).not.toBeNull();
+  });
+
+  it.each([
+    ['Te zwak', 'weak'],
+    ['Acidisch', 'acidic'],
+    ['Bitter', 'bitter'],
+  ])('passes the "%s" feedback to the suggestions', async (label, feedback) => {
+    const { root } = await render(<coffee-calculator />);
+    const suggestions = root.shadowRoot!.querySelector('brew-suggestions')!;
+
+    await userEvent.click(root.shadowRoot!.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!);
+    await expect.poll(() => suggestions.cupFeedback).toBe(feedback);
+  });
+
+  it('closes the feedback modal using its button or Escape', async () => {
+    const { root } = await render(<coffee-calculator />);
+    const feedbackButton = root.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Te zwak"]')!;
+    const modal = root.shadowRoot!.querySelector('modal-component')!;
+    await modal.componentOnReady();
+    const dialog = modal.shadowRoot!.querySelector('dialog')!;
+    const closeButton = dialog.querySelector('button')!;
+
+    await userEvent.click(feedbackButton);
+    await expect.poll(() => dialog.open).toBe(true);
+    await userEvent.click(closeButton);
+    await expect.poll(() => dialog.open).toBe(false);
+    await expect.poll(() => modal.open).toBe(false);
+
+    await userEvent.click(feedbackButton);
+    await expect.poll(() => dialog.open).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => dialog.open).toBe(false);
+    await expect.poll(() => modal.open).toBe(false);
+  });
+
   it('shows cup button focus for keyboard but not mouse interaction', async () => {
     const { root, waitForChanges } = await render(<coffee-calculator />);
     const shadow = root.shadowRoot!;
