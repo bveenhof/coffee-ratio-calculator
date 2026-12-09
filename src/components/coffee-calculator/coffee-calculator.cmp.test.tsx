@@ -2,6 +2,19 @@ import { render, h, describe, it, expect } from '@stencil/vitest';
 import { userEvent } from 'vitest/browser';
 import { methods } from './mock-data';
 
+const getButton = (root: ShadowRoot, ariaLabel: string): HTMLButtonElement => {
+  const component = Array.from(root.querySelectorAll('button-component')).find(
+    candidate => candidate.shadowRoot?.querySelector('button')?.getAttribute('aria-label') === ariaLabel,
+  );
+  const button = component?.shadowRoot?.querySelector<HTMLButtonElement>('button');
+
+  if (!button) {
+    throw new Error(`Button "${ariaLabel}" was not found`);
+  }
+
+  return button;
+};
+
 describe('coffee-calculator', () => {
   it('The coffee calculator component loads and renders correctly', async () => {
     const { root } = await render(<coffee-calculator />);
@@ -28,17 +41,17 @@ describe('coffee-calculator', () => {
     const { root } = await render(<coffee-calculator />);
     const suggestions = root.shadowRoot!.querySelector('brew-suggestions')!;
 
-    await userEvent.click(root.shadowRoot!.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!);
+    await userEvent.click(getButton(root.shadowRoot!, label));
     await expect.poll(() => suggestions.cupFeedback).toBe(feedback);
   });
 
   it('closes the feedback modal using its button or Escape', async () => {
     const { root } = await render(<coffee-calculator />);
-    const feedbackButton = root.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Te zwak"]')!;
+    const feedbackButton = getButton(root.shadowRoot!, 'Te zwak');
     const modal = root.shadowRoot!.querySelector('modal-component')!;
     await modal.componentOnReady();
     const dialog = modal.shadowRoot!.querySelector('dialog')!;
-    const closeButton = dialog.querySelector('button')!;
+    const closeButton = dialog.querySelector('button-component')?.shadowRoot?.querySelector('button')!;
 
     await userEvent.click(feedbackButton);
     await expect.poll(() => dialog.open).toBe(true);
@@ -56,17 +69,20 @@ describe('coffee-calculator', () => {
   it('shows cup button focus for keyboard but not mouse interaction', async () => {
     const { root, waitForChanges } = await render(<coffee-calculator />);
     const shadow = root.shadowRoot!;
-    const increase = shadow.querySelector<HTMLButtonElement>('#cups-increase')!;
+    const increase = getButton(shadow, 'Meer kopjes');
 
     await userEvent.keyboard('{Tab}{Tab}');
-    expect(shadow.activeElement).toBe(increase);
+    const increaseShadow = increase.getRootNode() as ShadowRoot;
+    expect(shadow.activeElement).toBe(increaseShadow.host);
+    expect(increaseShadow.activeElement).toBe(increase);
     expect(increase.matches(':focus-visible')).toBe(true);
     expect(getComputedStyle(increase).outlineWidth).toBe('3px');
 
     await userEvent.click(shadow.querySelector('h2')!);
     await userEvent.click(increase);
     await waitForChanges();
-    expect(shadow.activeElement).toBe(increase);
+    expect(shadow.activeElement).toBe(increaseShadow.host);
+    expect(increaseShadow.activeElement).toBe(increase);
     expect(increase.matches(':focus-visible')).toBe(false);
     expect(getComputedStyle(increase).outlineStyle).toBe('none');
   });
@@ -91,7 +107,7 @@ describe('coffee-calculator', () => {
     const filter = shadow.querySelector<HTMLInputElement>('input[value="filter"]')!;
     const aeropress = shadow.querySelector<HTMLInputElement>('input[value="aeropress"]')!;
     const value = shadow.querySelector('#coffee-calculator__cups-value')!;
-    const inc = shadow.querySelector<HTMLButtonElement>('#cups-increase')!;
+    const inc = getButton(shadow, 'Meer kopjes');
 
     filter.focus();
     await userEvent.keyboard('{ArrowRight}');

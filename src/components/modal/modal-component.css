@@ -4,8 +4,6 @@ dialog {
     background-color: #eeebe5;
     width: 96vw;
     max-width: 55rem;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
     dialog:open::backdrop {

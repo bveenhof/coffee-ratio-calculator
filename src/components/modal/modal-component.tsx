@@ -34,7 +34,7 @@ export class ModalComponent {
       <dialog ref={(el) => (this.dialogEl = el as HTMLDialogElement)} onClose={() => { this.open = false; }}>
         <header>
           {this.modalTitle && <h2>{this.modalTitle}</h2>}
-          <button class="button button--round" type="button" aria-label="Sluit modal" onClick={() => this.handleCloseModal()}>×</button>
+          <button-component isRound ariaLabel="Sluit modal" onButtonClick={() => this.handleCloseModal()} text="×" />
         </header>
         <slot></slot>
       </dialog>
