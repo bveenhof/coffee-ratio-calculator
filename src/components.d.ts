@@ -11,6 +11,25 @@ export namespace Components {
     interface BrewSuggestions {
         "cupFeedback"?: CupFeedback;
     }
+    interface ButtonComponent {
+        "ariaLabel"?: string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default false
+         */
+        "isRound": boolean;
+        /**
+          * @default ''
+         */
+        "text": string;
+        /**
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+    }
     interface CoffeeCalculator {
         /**
           * Brew methods to display.
@@ -28,12 +47,33 @@ export namespace Components {
         "showModal": () => Promise<void>;
     }
 }
+export interface ButtonComponentCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLButtonComponentElement;
+}
 declare global {
     interface HTMLBrewSuggestionsElement extends Components.BrewSuggestions, HTMLStencilElement {
     }
     var HTMLBrewSuggestionsElement: {
         prototype: HTMLBrewSuggestionsElement;
         new (): HTMLBrewSuggestionsElement;
+    };
+    interface HTMLButtonComponentElementEventMap {
+        "buttonClick": MouseEvent;
+    }
+    interface HTMLButtonComponentElement extends Components.ButtonComponent, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLButtonComponentElementEventMap>(type: K, listener: (this: HTMLButtonComponentElement, ev: ButtonComponentCustomEvent<HTMLButtonComponentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLButtonComponentElementEventMap>(type: K, listener: (this: HTMLButtonComponentElement, ev: ButtonComponentCustomEvent<HTMLButtonComponentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLButtonComponentElement: {
+        prototype: HTMLButtonComponentElement;
+        new (): HTMLButtonComponentElement;
     };
     interface HTMLCoffeeCalculatorElement extends Components.CoffeeCalculator, HTMLStencilElement {
     }
@@ -49,6 +89,7 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "brew-suggestions": HTMLBrewSuggestionsElement;
+        "button-component": HTMLButtonComponentElement;
         "coffee-calculator": HTMLCoffeeCalculatorElement;
         "modal-component": HTMLModalComponentElement;
     }
@@ -56,6 +97,26 @@ declare global {
 declare namespace LocalJSX {
     interface BrewSuggestions {
         "cupFeedback"?: CupFeedback;
+    }
+    interface ButtonComponent {
+        "ariaLabel"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default false
+         */
+        "isRound"?: boolean;
+        "onButtonClick"?: (event: ButtonComponentCustomEvent<MouseEvent>) => void;
+        /**
+          * @default ''
+         */
+        "text"?: string;
+        /**
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
     }
     interface CoffeeCalculator {
         /**
@@ -75,6 +136,13 @@ declare namespace LocalJSX {
     interface BrewSuggestionsAttributes {
         "cupFeedback": CupFeedback;
     }
+    interface ButtonComponentAttributes {
+        "ariaLabel": string;
+        "text": string;
+        "type": 'button' | 'submit' | 'reset';
+        "disabled": boolean;
+        "isRound": boolean;
+    }
     interface ModalComponentAttributes {
         "open": boolean;
         "modalTitle": string;
@@ -82,6 +150,7 @@ declare namespace LocalJSX {
 
     interface IntrinsicElements {
         "brew-suggestions": Omit<BrewSuggestions, keyof BrewSuggestionsAttributes> & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes]?: BrewSuggestions[K] } & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes as `attr:${K}`]?: BrewSuggestionsAttributes[K] } & { [K in keyof BrewSuggestions & keyof BrewSuggestionsAttributes as `prop:${K}`]?: BrewSuggestions[K] };
+        "button-component": Omit<ButtonComponent, keyof ButtonComponentAttributes> & { [K in keyof ButtonComponent & keyof ButtonComponentAttributes]?: ButtonComponent[K] } & { [K in keyof ButtonComponent & keyof ButtonComponentAttributes as `attr:${K}`]?: ButtonComponentAttributes[K] } & { [K in keyof ButtonComponent & keyof ButtonComponentAttributes as `prop:${K}`]?: ButtonComponent[K] };
         "coffee-calculator": CoffeeCalculator;
         "modal-component": Omit<ModalComponent, keyof ModalComponentAttributes> & { [K in keyof ModalComponent & keyof ModalComponentAttributes]?: ModalComponent[K] } & { [K in keyof ModalComponent & keyof ModalComponentAttributes as `attr:${K}`]?: ModalComponentAttributes[K] } & { [K in keyof ModalComponent & keyof ModalComponentAttributes as `prop:${K}`]?: ModalComponent[K] };
     }
@@ -91,6 +160,7 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "brew-suggestions": LocalJSX.IntrinsicElements["brew-suggestions"] & JSXBase.HTMLAttributes<HTMLBrewSuggestionsElement>;
+            "button-component": LocalJSX.IntrinsicElements["button-component"] & JSXBase.HTMLAttributes<HTMLButtonComponentElement>;
             "coffee-calculator": LocalJSX.IntrinsicElements["coffee-calculator"] & JSXBase.HTMLAttributes<HTMLCoffeeCalculatorElement>;
             "modal-component": LocalJSX.IntrinsicElements["modal-component"] & JSXBase.HTMLAttributes<HTMLModalComponentElement>;
         }

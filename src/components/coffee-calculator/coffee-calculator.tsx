@@ -116,27 +116,21 @@ export class CoffeeCalculator {
           <div class="coffee-calculator__cup-amount">
             <h3 id="cups-label">Aantal kopjes</h3>
             <div role="group" aria-labelledby="cups-label" class="coffee-calculator__cup-amount-controls">
-              <button
-                type="button"
-                class="button button--round"
-                id="cups-decrease"
-                aria-label="Minder kopjes"
+              <button-component
+                isRound
+                ariaLabel="Minder kopjes"
                 disabled={this.cups <= 1}
-                onClick={() => this.changeCups(-1)}
-              >
-                -
-              </button>
+                onButtonClick={() => this.changeCups(-1)}
+                text="-"
+              />
               <span id="coffee-calculator__cups-value">{this.cups} {cupLabel}</span>
-              <button
-                type="button"
-                class="button button--round"
-                id="cups-increase"
-                aria-label="Meer kopjes"
+              <button-component
+                isRound
+                ariaLabel="Meer kopjes"
                 disabled={this.cups >= 10}
-                onClick={() => this.changeCups(1)}
-              >
-                +
-              </button>
+                onButtonClick={() => this.changeCups(1)}
+                text="+"
+              />
             </div>
           </div>
 
@@ -150,13 +144,13 @@ export class CoffeeCalculator {
           <div class="coffee-calculator__review">
             <h3 id="coffee-review">Hoe was de koffie?</h3 >
             <div role="group" aria-labelledby="coffee-review" class="coffee-calculator__review-controls">
-              <button onClick={() => this.showImprovementsModel('weak')} class="button" type="button" aria-label="Te zwak">Te zwak</button>
-              <button onClick={() => this.showImprovementsModel('acidic')} class="button" type="button" aria-label="Acidisch">Acidisch </button>
-              <button onClick={() => this.showImprovementsModel('bitter')} class="button" type="button" aria-label="Bitter">Bitter</button>
+              <button-component onButtonClick={() => this.showImprovementsModel('weak')} ariaLabel="Te zwak" text="Te zwak" />
+              <button-component onButtonClick={() => this.showImprovementsModel('acidic')} ariaLabel="Acidisch" text="Acidisch" />
+              <button-component onButtonClick={() => this.showImprovementsModel('bitter')} ariaLabel="Bitter" text="Bitter" />
             </div>
           </div>
 
-          <modal-component ref={el => (this.modalEl = el)} title="Suggesties voor verbetering">
+          <modal-component ref={el => (this.modalEl = el)} modalTitle="Suggesties voor verbetering">
             <brew-suggestions cupFeedback={this.cupFeedback} />
           </modal-component>
         </section>

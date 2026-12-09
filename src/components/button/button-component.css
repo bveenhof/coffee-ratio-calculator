@@ -1,0 +1,48 @@
+:host {
+  display: inline-block;
+}
+
+.button {
+  outline: none;
+  border: none;
+  border-radius: 12px;
+  background-color: #823612;
+  color: white;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.32s ease-in-out, color 0.32s ease-in-out;
+}
+
+.button--round {
+  border-radius: 50%;
+  color: #272727;
+  font-size: 1.25rem;
+  height: 3rem;
+  width: 3rem;
+  background: transparent;
+  border: 1px solid #5d2406;
+  padding: 0;
+}
+
+button:hover:enabled {
+  background-color: #6c5e51;
+  color: white;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  border-color: #bb9469;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #272727;
+  outline-offset: 3px;
+}

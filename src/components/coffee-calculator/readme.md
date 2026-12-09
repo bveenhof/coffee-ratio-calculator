@@ -16,14 +16,17 @@
 
 ### Depends on
 
+- [button-component](../button)
 - [modal-component](../modal)
 - [brew-suggestions](../modals/brew-suggestions)
 
 ### Graph
 ```mermaid
 graph TD;
+  coffee-calculator --> button-component
   coffee-calculator --> modal-component
   coffee-calculator --> brew-suggestions
+  modal-component --> button-component
   style coffee-calculator fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

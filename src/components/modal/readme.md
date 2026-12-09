@@ -49,9 +49,14 @@ Type: `Promise<void>`
 
  - [coffee-calculator](../coffee-calculator)
 
+### Depends on
+
+- [button-component](../button)
+
 ### Graph
 ```mermaid
 graph TD;
+  modal-component --> button-component
   coffee-calculator --> modal-component
   style modal-component fill:#f9f,stroke:#333,stroke-width:4px
 ```
