@@ -99,6 +99,7 @@ export class CoffeeCalculator {
       <div class="coffee-calculator__container" lang="nl">
         <section class="coffee-calculator__controls">
           <header>
+            <h1>Coffee Ratio Calculator</h1>
             <h2 class="coffee-calculator__title">
               <img src="build/assets/coffee-bean-icon.svg" alt="" class="icon" />
               Koffie-waterverhouding
